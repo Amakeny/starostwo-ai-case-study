@@ -2,9 +2,9 @@
 
 **English summary.** Starostwo.AI is a Retrieval-Augmented Generation (RAG) chatbot prototype that answers residents' questions about procedures at a Polish county office (land surveying department): fees, required documents, deadlines, forms. Answers are grounded in a knowledge base built from public sources (BIP, county website, service cards) and returned with sources. I designed and built it end-to-end, using Claude Code as an AI pair-programmer, and I tested and own the result. It was presented in the final of Studencki Festiwal Biznesu 2026 (May 2026). The source code is in a private repository (proprietary licence, review on request); this repo is a public case study with no code, data or secrets.
 
-[![Demo: kliknij, aby obejrzeć film (47 s)](media/demo.gif)](media/demo.mp4)
+[![Demo: kliknij, aby obejrzeć film (32 s)](media/demo.gif)](media/demo.mp4)
 
-*Demo działającego prototypu (kliknij, aby obejrzeć pełny film, 47 s).*
+*Demo działającego prototypu (kliknij, aby obejrzeć pełny film, 32 s).*
 
 ## Jak to działa (architektura)
 
@@ -79,7 +79,7 @@ Python (ok. 5,5 tys. linii kodu aplikacji; 118 commitów, 10.04–28.05.2026), F
 
 ## Demo
 
-Pełny film (47 s, z podpisami): [media/demo.mp4](media/demo.mp4). Pytania i odpowiedzi w demo są prawdziwymi wynikami działającego prototypu (wdrożenie demo na VPS).
+Pełny film (32 s, z podpisami): [media/demo.mp4](media/demo.mp4). Pytania i odpowiedzi w demo są prawdziwymi wynikami działającego prototypu (wdrożenie demo na VPS).
 
 ## Kontakt
 
