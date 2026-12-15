@@ -6,6 +6,22 @@
 
 *Demo działającego prototypu (kliknij, aby obejrzeć pełny film, 47 s).*
 
+## Jak to działa (architektura)
+
+```mermaid
+flowchart TD
+    Q[Pytanie mieszkańca] --> G1{"Strażnicy wejścia: limit sesji, jailbreak, off-topic"}
+    G1 -- blokada --> B[Bezpieczna odpowiedź]
+    G1 --> C{Cache semantyczny}
+    C -- trafienie --> A
+    C -- brak --> R[Retrieval hybrydowy: ChromaDB + BM25]
+    KB[(Baza wiedzy: BIP, karty usług PDF/DOCX)] --> R
+    R --> I{Skan wstrzyknięć w pobranych dokumentach}
+    I --> L[LLM gpt-4o-mini: odpowiedź tylko z kontekstu]
+    L --> F[Wykrywanie formularza]
+    F --> A[Odpowiedź + źródła + link do formularza]
+```
+
 ---
 
 ## Problem
@@ -33,22 +49,6 @@ System RAG, który zamiast "wymyślać" odpowiedzi, wyszukuje fragmenty bazy wie
 
 ![Small talk obsłużony bez wyszukiwania w bazie](media/04-small-talk.png)
 *Small talk („Dzięki!”) jest rozpoznawany i obsługiwany bez wyszukiwania w bazie: 0 znalezionych dokumentów, 52 ms.*
-
-## Diagram
-
-```mermaid
-flowchart TD
-    Q[Pytanie mieszkańca] --> G1{"Strażnicy wejścia: limit sesji, jailbreak, off-topic"}
-    G1 -- blokada --> B[Bezpieczna odpowiedź]
-    G1 --> C{Cache semantyczny}
-    C -- trafienie --> A
-    C -- brak --> R[Retrieval hybrydowy: ChromaDB + BM25]
-    KB[(Baza wiedzy: BIP, karty usług PDF/DOCX)] --> R
-    R --> I{Skan wstrzyknięć w pobranych dokumentach}
-    I --> L[LLM gpt-4o-mini: odpowiedź tylko z kontekstu]
-    L --> F[Wykrywanie formularza]
-    F --> A[Odpowiedź + źródła + link do formularza]
-```
 
 ## Jakość i testy
 
